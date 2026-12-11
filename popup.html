@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML5 Direct Media Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title-group">
+      <h1>Direct Media</h1>
+      <span id="item-count" class="count-pill" aria-label="Detected items">0</span>
+    </div>
+    <div class="header-actions">
+      <button id="rescan-btn" type="button" class="btn btn-secondary">Rescan</button>
+      <button id="clear-btn" type="button" class="btn btn-secondary">Clear</button>
+    </div>
+  </header>
+
+  <section id="toolbar" class="toolbar" hidden>
+    <input id="filter-input" type="search" class="filter-input" placeholder="Filter by name, host, quality..." aria-label="Filter detected media" />
+    <select id="type-filter" class="type-filter" aria-label="Filter by type">
+      <option value="all">All</option>
+      <option value="video">Video</option>
+      <option value="audio">Audio</option>
+      <option value="hls">HLS</option>
+    </select>
+    <button id="download-all-btn" type="button" class="btn btn-primary">Download All</button>
+  </section>
+
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+  <main class="main">
+    <ul id="media-list" class="media-list" aria-label="Detected media files"></ul>
+    <section id="empty-state" class="empty-state" hidden>
+      <p id="empty-title" class="empty-title">No direct HTML5 media detected yet.</p>
+      <p id="empty-hint" class="empty-hint">Play a direct video or audio file on this tab, then click Rescan.</p>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

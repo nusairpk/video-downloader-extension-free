@@ -1,0 +1,9 @@
+# Packaged extension artifacts & private signing keys
+dist/
+*.crx
+*.pem
+
+# Local / OS / editor junk
+node_modules/
+.DS_Store
+Thumbs.db
